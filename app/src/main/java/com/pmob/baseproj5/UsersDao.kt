@@ -9,19 +9,19 @@ import androidx.room.Query
 import androidx.room.Update
 
 @Dao
-interface BarangDao {
+interface UsersDao {
     @Insert(onConflict = OnConflictStrategy.IGNORE)
-    fun insert(barang: Barang)
+    fun insert(users: Users)
 
     @Update
-    fun update(barang: Barang)
+    fun update(users: Users)
 
     @Delete
-    fun delete(barang: Barang)
+    fun delete(users: Users)
 
-    @Query("SELECT * from barang ORDER BY id ASC")
-    fun getAllBarang(): LiveData<List<Barang>>
+    @Query("SELECT * from users ORDER BY id ASC")
+    fun getAllUsers(): LiveData<List<Users>>
 
-    @Query("SELECT * FROM barang WHERE id = :barangId")
-    fun getBarangById(barangId: Int): Barang
+    @Query("SELECT * FROM users WHERE id = :usersId")
+    fun getUsersById(usersId: Int): Users
 }

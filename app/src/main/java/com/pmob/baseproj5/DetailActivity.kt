@@ -1,10 +1,7 @@
 package com.pmob.baseproj5
 
 import android.os.Bundle
-import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import com.pmob.baseproj5.databinding.ActivityDetailBinding
 
 class DetailActivity : AppCompatActivity() {
@@ -15,31 +12,31 @@ class DetailActivity : AppCompatActivity() {
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
         appExecutors = AppExecutor()
-        val barangId = intent.getIntExtra("barang_id", -1)
-        if (barangId != -1) {
+        val usersId = intent.getIntExtra("users_id", -1)
+        if (usersId != -1) {
             appExecutors.diskIO.execute {
-                val dao = DatabaseBarang.getDatabase(this@DetailActivity).barangDao()
-                val selectedBarang = dao.getBarangById(barangId)
+                val dao = DatabaseUsers.getDatabase(this@DetailActivity).usersDao()
+                val selectedUsers = dao.getUsersById(usersId)
                 binding.apply {
-                    etNama.setText(selectedBarang.nama)
-                    etJenis.setText(selectedBarang.jenis)
-                    etharga.setText(selectedBarang.harga.toString())
+                    etNama.setText(selectedUsers.nama)
+                    etJenis.setText(selectedUsers.jenis)
+//                    etharga.setText(selectedBarang.harga.toString())
                     btnUpdate.setOnClickListener {
-                        val updatedBarang = selectedBarang.copy(
+                        val updatedUsers = selectedUsers.copy(
                             nama = etNama.text.toString(),
                             jenis = etJenis.text.toString(),
-                            harga = etharga.text.toString().toInt()
+//                            harga = etharga.text.toString().toInt()
                         )
                         appExecutors.diskIO.execute {
-                            dao.update(updatedBarang)
-// Lakukan tindakan update lainnya jika diperlukan
+                            dao.update(updatedUsers)
+
                         }
                     }
                     btnDelete.setOnClickListener {
                         appExecutors.diskIO.execute {
-                            dao.delete(selectedBarang)
-// Lakukan tindakan delete lainnya jika diperlukan
-                            finish() // Kembali ke MainActivity setelah menghapus
+                            dao.delete(selectedUsers)
+
+                            finish()
                         }
                     }
                 }

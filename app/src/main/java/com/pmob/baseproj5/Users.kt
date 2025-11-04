@@ -4,8 +4,8 @@ import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
 
-@Entity(tableName = "barang")
-data class Barang(
+@Entity(tableName = "users")
+data class Users(
     @PrimaryKey(autoGenerate = true)
     val id: Int = 0,
 
@@ -15,6 +15,8 @@ data class Barang(
     @ColumnInfo(name = "jenis")
     val jenis: String,
 
-    @ColumnInfo(name = "harga")
-    val harga: Int
+
+    @ColumnInfo(name = "imageUri")
+    val imageUri: String? = null
+
 )
